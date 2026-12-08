@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just a moment...</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #222;
+    color: #d9d9d9;
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 8rem 1.5rem 2rem;
+  }
+  .site { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+  .site .icon {
+    width: 40px; height: 40px; border-radius: 6px;
+    background: #111; color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 15px;
+  }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); font-weight: 500; margin: 0; line-height: 1.2; word-break: break-word; }
+  h2 { font-size: clamp(1.1rem, 4vw, 1.5rem); font-weight: 400; margin: 0 0 2rem; line-height: 1.4; }
+
+  /* the check box widget */
+  .widget {
+    width: 100%;
+    max-width: 300px;
+    height: 65px;
+    border: 1px solid #555;
+    background: #232323;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    user-select: none;
+  }
+  .check {
+    width: 28px; height: 28px;
+    border: 2px solid #ccc;
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+    flex: none;
+    padding: 0;
+  }
+  .check:hover { border-color: #fff; }
+  .check:focus-visible { outline: 2px solid #4a9eff; outline-offset: 2px; }
+  .label { font-size: 15px; }
+  .brand { margin-left: auto; text-align: right; font-size: 10px; color: #999; line-height: 1.3; }
+  .brand svg { display: block; margin: 0 0 2px auto; }
+
+  /* dotted spinner */
+  .spinner { width: 30px; height: 30px; position: relative; flex: none; animation: spin 0.9s steps(8) infinite; }
+  .spinner i {
+    position: absolute; left: 50%; top: 50%;
+    width: 4px; height: 4px; margin: -2px 0 0 -2px;
+    border-radius: 50%; background: #1a8a3a;
+  }
+  @keyframes spin { to { transform: rotate(-360deg); } }
+  .hidden { display: none !important; }
+
+  .note { margin-top: 5rem; font-size: clamp(1rem, 3.5vw, 1.4rem); line-height: 1.5; }
+
+  footer {
+    width: 100%; max-width: 60rem; margin: 0 auto; padding: 0 1.5rem 1.5rem;
+    font-size: 13px; text-align: center; color: #bbb;
+  }
+  footer .line { border-top: 1px solid #d9d9d9; margin-bottom: 1.5rem; }
+  footer p { margin: 0 0 10px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+
+  @media (max-width: 600px) { main { padding-top: 4rem; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="site">
+    <div class="icon">td</div>
+    <h1>theodhillon.com</h1>
+  </div>
+  <h2>Verifying you are human. This may take a few seconds.</h2>
+
+  <div class="widget">
+    <button class="check" id="check" aria-label="Verify you are human"></button>
+    <div class="spinner hidden" id="spinner" aria-hidden="true"></div>
+    <span class="label" id="label">Verify you are human</span>
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#3b82f6"/>
+        <path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Human check
+    </div>
+  </div>
+
+  <p class="note">theodhillon.com needs to review the security of your connection before proceeding.</p>
+</main>
+
+<footer>
+  <div class="line"></div>
+  <p>Request ID: <code id="rid"></code></p>
+  <p>Thanks for your patience</p>
+</footer>
+
+<script>
+{
+  // build the 8 spinner dots
+  const sp = document.getElementById('spinner');
+  for (let i = 0; i < 8; i++) {
+    const d = document.createElement('i');
+    const a = i / 8 * Math.PI * 2;
+    d.style.transform = `translate(${Math.cos(a) * 12}px, ${Math.sin(a) * 12}px)`;
+    d.style.opacity = 1 - i * 0.11; // fading tail so the rotation is visible
+    sp.appendChild(d);
+  }
+
+  // random-looking request id
+  document.getElementById('rid').textContent =
+    Array.from({length: 16}, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
+
+  // tick the box → verify forever
+  document.getElementById('check').addEventListener('click', () => {
+    document.getElementById('check').classList.add('hidden');
+    sp.classList.remove('hidden');
+    document.getElementById('label').textContent = 'Verifying...';
+  });
+}
+</script>
+</body>
+</html>
